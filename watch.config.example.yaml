@@ -1,0 +1,74 @@
+# Copy to watch.config.yaml and edit. watch.config.yaml is gitignored.
+# The values below are a Lisbon example search. Change them for another search.
+#
+# Precedence: command-line flags, then environment variables, then this file.
+# See lisbon_watch/README.md for the full map.
+
+criteria:
+  price_min: 800                 # EUR / month. Env: PRICE_MIN
+  price_max: 1000                # Env: PRICE_MAX
+  m2_min: 40                     # Env: M2_MIN
+  # Listings available only after this date are ignored. Empty disables the check.
+  # Env: MAX_AVAIL (YYYY-MM-DD)
+  max_availability: "2027-01-31"
+  typologies: [T1, T2]           # studios / T0 are always excluded
+  drop_single_occupancy: true    # drop ads that are clearly for one person only
+
+areas:
+  # Empty include = every built-in parish (new parishes from git pull are included).
+  # Or list slugs. Env WATCH_AREAS and --areas override this list.
+  # Slugs: alvalade, areeiro, arroios, avenidas-novas, penha-de-franca,
+  # santo-antonio, sao-vicente, beato, lumiar, santa-clara, carnide, benfica,
+  # sao-domingos-de-benfica, olivais, moscavide-e-portela, ajuda, campolide,
+  # odivelas, santa-maria-maior, misericordia, marvila, parque-das-nacoes,
+  # encosta-do-sol, alcantara, estrela, campo-de-ourique, almada-cacilhas-pragal
+  include: []
+  # Add or replace a parish without editing code. Keys match the built-in catalog:
+  # slug, label, group (core|adj), band (centre|outer|almada), imo, sapo, ide,
+  # olx (list of names), bbox [south, north, west, east].
+  extra: []
+
+sources:
+  # Normal run. uniplaces and spotahome stay available via --sources.
+  # Env: WATCH_SOURCES. Flag: --sources
+  enabled: [imovirtual, casasapo, olx, housinganywhere, idealista]
+  # Also drops cross-posts of these names on the other sites.
+  # The Uniplaces booking boilerplate is dropped only while uniplaces is listed here.
+  skip_platforms: [uniplaces, spotahome]
+
+# Never report these again. Format: "site:id". Keep real ids in watch.config.yaml only.
+rejected_ids: []
+
+paths:
+  state_dir: state       # seen.json, latest.json, geocode and detail caches. Env: WATCH_STATE_DIR
+  log_dir: logs          # ./run.sh appends run-YYYYMMDD.log here. Env: WATCH_LOG_DIR
+  output_dir: reports    # run-*.json reports. Env: WATCH_OUTPUT_DIR
+
+idealista:
+  # gander attaches to Chrome on this port. Env: WATCH_CHROME_PORT
+  chrome_debug_port: 9222
+  # If set, exported as DISPLAY when launching Chrome.
+  # Env WATCH_DISPLAY wins. If both are empty, the process DISPLAY is left as-is.
+  display: ""
+  # If set, exported as GANDER_CHROME_PROFILE unless that variable is already set.
+  # Empty uses the profile from launch_chrome.sh.
+  chrome_profile: ""
+  max_pages: 4
+  delay_min: 10          # seconds between Idealista pages (keep this polite)
+  delay_max: 20
+  blocked_retry_seconds: 60
+
+http:
+  user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+  # Nominatim asks for an identifying user agent. Do not put a private address here
+  # if this file is committed; put a contact only in watch.config.yaml if you need one.
+  nominatim_user_agent: "lisbon-rental-watch/1.0 (local rental search)"
+
+sites:
+  # Empty olx_searches uses the built-in Lisboa-district and Almada-union searches.
+  olx_searches: []
+  housinganywhere_city: Lisbon
+  spotahome_slug: lisbon
+  uniplaces_slug: lisbon
+  geocode_suffix: "Lisboa, Portugal"
+  nominatim_country: pt

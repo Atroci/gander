@@ -11,6 +11,24 @@ It does **not** log in, send messages, or contact anyone. That's deliberate:
 auto-messaging landlords is spammy, gets accounts banned, and usually requires
 login. gander stays on the safe side of that line.
 
+## Lisbon rental watcher
+
+This repository is also the daily multi-site rental watcher (Imovirtual, Casa
+Sapo, OLX, and Idealista through the gander package in this repo). Run it from
+a clone; `git pull` is how the server picks up changes. Criteria and paths live
+in gitignored `watch.config.yaml`.
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+cp watch.config.example.yaml watch.config.yaml
+python watch.py --help
+./run.sh
+```
+
+Details, including every config key and environment variable:
+[lisbon_watch/README.md](lisbon_watch/README.md).
+
 ## The idea: your own browser, not a robot
 
 Many listing sites sit behind an enterprise anti-bot (DataDome, Cloudflare, …).

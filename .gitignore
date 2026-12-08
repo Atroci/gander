@@ -5,6 +5,14 @@ config.local.yaml
 .seen.json
 dumps/                 # saved raw HTML
 
+# --- rental watcher: local config, state, logs, reports ---
+watch.config.yaml
+state/
+logs/
+reports/
+output/
+*.log
+
 # --- python ---
 .venv/
 venv/
